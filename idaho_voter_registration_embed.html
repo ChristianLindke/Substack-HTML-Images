@@ -1,0 +1,273 @@
+<!-- Idaho Party Registration 2012–2026 | Embeddable snippet -->
+<!-- Requires Chart.js — add this to your page's <head> if not already present:      -->
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script> -->
+
+<style>
+  .idvr-wrap *, .idvr-wrap *::before, .idvr-wrap *::after { box-sizing: border-box; }
+  .idvr-wrap {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #fff;
+    border: 0.5px solid rgba(0,0,0,0.12);
+    border-radius: 12px;
+    padding: 1.75rem 2rem;
+    max-width: 860px;
+    color: #1a1a18;
+  }
+  @media (prefers-color-scheme: dark) {
+    .idvr-wrap { background: #242420; border-color: rgba(255,255,255,0.1); color: #e8e6e0; }
+    .idvr-wrap .idvr-metric-card { background: #2e2e2a; }
+    .idvr-wrap .idvr-tab-btn { border-color: rgba(255,255,255,0.2); color: #9c9a92; }
+    .idvr-wrap .idvr-tab-btn.active { background: #2e2e2a; color: #e8e6e0; border-color: rgba(255,255,255,0.35); }
+    .idvr-wrap .idvr-tab-btn:hover:not(.active) { background: #2e2e2a; }
+    .idvr-wrap .idvr-metric-label { color: #9c9a92; }
+    .idvr-wrap .idvr-metric-sub { color: #6b6966; }
+    .idvr-wrap .idvr-note { color: #6b6966; }
+    .idvr-wrap .idvr-source { border-color: rgba(255,255,255,0.1); color: #6b6966; }
+    .idvr-wrap .idvr-legend-text { color: #9c9a92; }
+    .idvr-wrap th { color: #9c9a92; }
+    .idvr-wrap td { color: #e8e6e0; border-color: rgba(255,255,255,0.08); }
+    .idvr-wrap tr:nth-child(even) { background: #2e2e2a; }
+  }
+  .idvr-wrap h2 { font-size: 20px; font-weight: 500; margin: 0 0 1.5rem; }
+  .idvr-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .idvr-tab-btn {
+    background: transparent;
+    border: 0.5px solid rgba(0,0,0,0.25);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: #5f5e5a;
+    cursor: pointer;
+    transition: all .15s;
+    font-family: inherit;
+  }
+  .idvr-tab-btn.active { background: #f1efe8; color: #1a1a18; border-color: rgba(0,0,0,0.4); font-weight: 500; }
+  .idvr-tab-btn:hover:not(.active) { background: #f1efe8; }
+  .idvr-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+  .idvr-legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; }
+  .idvr-legend-text { color: #5f5e5a; }
+  .idvr-legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  .idvr-chart-wrap { position: relative; width: 100%; height: 340px; }
+  .idvr-note { font-size: 12px; color: #888780; margin-top: 10px; }
+  .idvr-metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 20px; }
+  .idvr-metric-card { background: #f1efe8; border-radius: 8px; padding: 12px 16px; }
+  .idvr-metric-label { font-size: 12px; color: #5f5e5a; margin-bottom: 4px; }
+  .idvr-metric-val { font-size: 20px; font-weight: 500; }
+  .idvr-metric-sub { font-size: 11px; color: #888780; margin-top: 4px; }
+  .idvr-table-wrap { overflow-x: auto; }
+  .idvr-wrap table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .idvr-wrap th { text-align: left; padding: 8px 10px; color: #5f5e5a; font-weight: 500; border-bottom: 0.5px solid rgba(0,0,0,0.15); }
+  .idvr-wrap th:not(:first-child) { text-align: right; }
+  .idvr-wrap td { padding: 8px 10px; border-bottom: 0.5px solid rgba(0,0,0,0.07); }
+  .idvr-wrap td:not(:first-child) { text-align: right; }
+  .idvr-wrap tr:nth-child(even) { background: #f9f9f8; }
+  .idvr-source { margin-top: 20px; padding-top: 12px; border-top: 0.5px solid rgba(0,0,0,0.1); font-size: 11px; color: #888780; }
+  .idvr-source a { color: #185FA5; text-decoration: none; }
+  .idvr-source a:hover { text-decoration: underline; }
+  .idvr-hidden { display: none; }
+</style>
+
+<div class="idvr-wrap">
+  <h2>Idaho Party Registration 2012 to 2026</h2>
+
+  <div class="idvr-tabs">
+    <button class="idvr-tab-btn active" onclick="idvrShowTab('pct')">Share of electorate</button>
+    <button class="idvr-tab-btn" onclick="idvrShowTab('abs')">Raw registrations</button>
+    <button class="idvr-tab-btn" onclick="idvrShowTab('change')">Change per period</button>
+    <button class="idvr-tab-btn" onclick="idvrShowTab('summary')">Summary stats</button>
+  </div>
+
+  <div id="idvr-tab-pct">
+    <div class="idvr-legend">
+      <div class="idvr-legend-item"><span class="idvr-legend-dot" style="background:#E24B4A"></span><span class="idvr-legend-text">Republican</span></div>
+      <div class="idvr-legend-item"><span class="idvr-legend-dot" style="background:#378ADD"></span><span class="idvr-legend-text">Democratic</span></div>
+      <div class="idvr-legend-item"><span class="idvr-legend-dot" style="background:#888780"></span><span class="idvr-legend-text">Unaffiliated</span></div>
+      <div class="idvr-legend-item"><span class="idvr-legend-dot" style="background:#EF9F27"></span><span class="idvr-legend-text">Libertarian</span></div>
+      <div class="idvr-legend-item"><span class="idvr-legend-dot" style="background:#7F77DD"></span><span class="idvr-legend-text">Constitution</span></div>
+    </div>
+    <div class="idvr-chart-wrap"><canvas id="idvr-pctChart"></canvas></div>
+    <p class="idvr-note">Stacked area shows proportional share. Republicans grew from 26% to 61% while unaffiliated voters dropped from 69% to 25%.</p>
+  </div>
+
+  <div id="idvr-tab-abs" class="idvr-hidden">
+    <div class="idvr-legend">
+      <div class="idvr-legend-item"><span class="idvr-legend-dot" style="background:#E24B4A"></span><span class="idvr-legend-text">Republican</span></div>
+      <div class="idvr-legend-item"><span class="idvr-legend-dot" style="background:#378ADD"></span><span class="idvr-legend-text">Democratic</span></div>
+      <div class="idvr-legend-item"><span class="idvr-legend-dot" style="background:#888780"></span><span class="idvr-legend-text">Unaffiliated</span></div>
+      <div class="idvr-legend-item"><span class="idvr-legend-dot" style="background:#EF9F27"></span><span class="idvr-legend-text">Libertarian</span></div>
+      <div class="idvr-legend-item"><span class="idvr-legend-dot" style="background:#7F77DD"></span><span class="idvr-legend-text">Constitution</span></div>
+    </div>
+    <div class="idvr-chart-wrap"><canvas id="idvr-absChart"></canvas></div>
+    <p class="idvr-note">Total registrations peaked near 1.07M in 2024. Republican registrations more than tripled over the period.</p>
+  </div>
+
+  <div id="idvr-tab-change" class="idvr-hidden">
+    <div class="idvr-legend">
+      <div class="idvr-legend-item"><span class="idvr-legend-dot" style="background:#E24B4A"></span><span class="idvr-legend-text">Republican</span></div>
+      <div class="idvr-legend-item"><span class="idvr-legend-dot" style="background:#378ADD"></span><span class="idvr-legend-text">Democratic</span></div>
+      <div class="idvr-legend-item"><span class="idvr-legend-dot" style="background:#888780"></span><span class="idvr-legend-text">Unaffiliated</span></div>
+      <div class="idvr-legend-item"><span class="idvr-legend-dot" style="background:#EF9F27"></span><span class="idvr-legend-text">Libertarian</span></div>
+    </div>
+    <div class="idvr-chart-wrap"><canvas id="idvr-changeChart"></canvas></div>
+    <p class="idvr-note">Net change between measurement years. The 2016 cycle saw enormous Republican growth (+152K) alongside unaffiliated collapse (−114K).</p>
+  </div>
+
+  <div id="idvr-tab-summary" class="idvr-hidden">
+    <div class="idvr-metric-grid">
+      <div class="idvr-metric-card">
+        <p class="idvr-metric-label">Republican gain</p>
+        <p class="idvr-metric-val" style="color:#A32D2D">+426K</p>
+        <p class="idvr-metric-sub">2012 → 2026</p>
+      </div>
+      <div class="idvr-metric-card">
+        <p class="idvr-metric-label">Unaffiliated loss</p>
+        <p class="idvr-metric-val" style="color:#5F5E5A">−290K</p>
+        <p class="idvr-metric-sub">2012 → 2026</p>
+      </div>
+      <div class="idvr-metric-card">
+        <p class="idvr-metric-label">Democratic gain</p>
+        <p class="idvr-metric-val" style="color:#185FA5">+82K</p>
+        <p class="idvr-metric-sub">peaked 2020, now declining</p>
+      </div>
+      <div class="idvr-metric-card">
+        <p class="idvr-metric-label">GOP share 2026</p>
+        <p class="idvr-metric-val" style="color:#A32D2D">61.5%</p>
+        <p class="idvr-metric-sub">up from 25.5% in 2012</p>
+      </div>
+    </div>
+    <div class="idvr-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Party</th>
+            <th>2012</th><th>2016</th><th>2020</th><th>2024</th><th>2026</th>
+            <th>Total Δ</th>
+          </tr>
+        </thead>
+        <tbody id="idvr-summary-table"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="idvr-source">
+    Source: <a href="https://sos.idaho.gov/elections-division/voter-registration-totals/" target="_blank" rel="noopener">Idaho Secretary of State — Voter Registration Totals</a>
+  </div>
+</div>
+
+<!-- Chart.js (remove if already loaded on the page) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+(function () {
+  const years = ['2012','2014','2016','2018','2020','2022','2024','2026'];
+  const raw = {
+    republican:   [202023,240694,392530,433305,532049,580188,632320,628375],
+    democratic:   [38606, 56670, 86793,103501,141842,130637,136278,120358],
+    unaffiliated: [548547,440042,326340,299092,322983,279957,284608,258285],
+    libertarian:  [1493,  3398,  5229,  7425, 10450, 11356, 12055, 10299],
+    constitution: [643,   1687,  2626,  3110,  3667,  4042,  4450,  5122],
+  };
+  const totals = years.map((_,i) => Object.values(raw).reduce((s,a) => s+a[i], 0));
+  const pct = {};
+  for (const [k,a] of Object.entries(raw)) pct[k] = a.map((v,i) => +(v/totals[i]*100).toFixed(2));
+
+  const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.07)';
+  const tickColor = '#888';
+  const palette = {
+    republican:   { border:'#E24B4A', bg:'rgba(226,75,74,0.18)' },
+    democratic:   { border:'#378ADD', bg:'rgba(55,138,221,0.18)' },
+    unaffiliated: { border:'#888780', bg:'rgba(136,135,128,0.18)' },
+    libertarian:  { border:'#EF9F27', bg:'rgba(239,159,39,0.18)' },
+    constitution: { border:'#7F77DD', bg:'rgba(127,119,221,0.18)' },
+  };
+
+  const baseOpts = {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: {
+      label: ctx => ' ' + ctx.dataset.label + ': ' + ctx.parsed.y.toLocaleString()
+    }}},
+    scales: {
+      x: { grid: { color: gridColor }, ticks: { color: tickColor } },
+      y: { grid: { color: gridColor }, ticks: { color: tickColor } }
+    }
+  };
+
+  function mkDS(obj, extra={}) {
+    return Object.entries(obj).map(([k,a]) => ({
+      label: k.charAt(0).toUpperCase()+k.slice(1), data: a,
+      borderColor: palette[k].border, backgroundColor: palette[k].bg,
+      borderWidth: 2, pointRadius: 4, tension: 0.35, fill: false, ...extra
+    }));
+  }
+
+  new Chart(document.getElementById('idvr-pctChart'), {
+    type: 'line',
+    data: { labels: years, datasets: mkDS(pct, { fill: true }) },
+    options: { ...baseOpts,
+      plugins: { ...baseOpts.plugins, tooltip: { callbacks: {
+        label: ctx => ' ' + ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(1) + '%'
+      }}},
+      scales: { ...baseOpts.scales, y: { ...baseOpts.scales.y, stacked: true,
+        ticks: { color: tickColor, callback: v => v+'%' }
+      }}
+    }
+  });
+
+  new Chart(document.getElementById('idvr-absChart'), {
+    type: 'line',
+    data: { labels: years, datasets: mkDS(raw) },
+    options: { ...baseOpts, scales: { ...baseOpts.scales, y: { ...baseOpts.scales.y,
+      ticks: { color: tickColor, callback: v => v>=1000 ? (v/1000).toFixed(0)+'K' : v }
+    }}}
+  });
+
+  const changeYears = ['→2014','→2016','→2018','→2020','→2022','→2024','→2026'];
+  function changes(a) { return a.slice(1).map((v,i) => v - a[i]); }
+  const chg = { republican: changes(raw.republican), democratic: changes(raw.democratic),
+                unaffiliated: changes(raw.unaffiliated), libertarian: changes(raw.libertarian) };
+  new Chart(document.getElementById('idvr-changeChart'), {
+    type: 'bar',
+    data: { labels: changeYears, datasets: Object.entries(chg).map(([k,a]) => ({
+      label: k.charAt(0).toUpperCase()+k.slice(1), data: a,
+      backgroundColor: palette[k].border+'cc', borderWidth: 0,
+    }))},
+    options: { ...baseOpts,
+      scales: { ...baseOpts.scales,
+        x: { ...baseOpts.scales.x, stacked: true },
+        y: { ...baseOpts.scales.y, stacked: true,
+          ticks: { color: tickColor, callback: v => Math.abs(v)>=1000 ? (v/1000).toFixed(0)+'K' : v }
+        }
+      },
+      plugins: { ...baseOpts.plugins, tooltip: { callbacks: {
+        label: ctx => ' ' + ctx.dataset.label + ': ' + (ctx.parsed.y>=0?'+':'') + ctx.parsed.y.toLocaleString()
+      }}}
+    }
+  });
+
+  const tableRows = [
+    { name:'Republican',   color:'#A32D2D', vals:[202023,392530,532049,632320,628375], delta:+426352 },
+    { name:'Democratic',   color:'#185FA5', vals:[38606, 86793,141842,136278,120358],  delta:+81752  },
+    { name:'Unaffiliated', color:'#5F5E5A', vals:[548547,326340,322983,284608,258285], delta:-290262 },
+    { name:'Libertarian',  color:'#854F0B', vals:[1493,  5229, 10450, 12055, 10299],   delta:+8806   },
+    { name:'Constitution', color:'#534AB7', vals:[643,   2626,  3667,  4450,  5122],   delta:+4479   },
+  ];
+  const tb = document.getElementById('idvr-summary-table');
+  tableRows.forEach((r,ri) => {
+    const tr = document.createElement('tr');
+    const fmt = n => n.toLocaleString();
+    const dStr = (r.delta>0?'+':'') + fmt(r.delta);
+    const dColor = r.delta>0 ? '#639922' : '#A32D2D';
+    tr.innerHTML = `<td style="font-weight:500;color:${r.color}">${r.name}</td>${r.vals.map(v=>`<td>${fmt(v)}</td>`).join('')}<td style="font-weight:500;color:${dColor}">${dStr}</td>`;
+    tb.appendChild(tr);
+  });
+
+  window.idvrShowTab = function(id) {
+    ['pct','abs','change','summary'].forEach(t =>
+      document.getElementById('idvr-tab-'+t).classList.toggle('idvr-hidden', t!==id)
+    );
+    document.querySelectorAll('.idvr-tab-btn').forEach((b,i) =>
+      b.classList.toggle('active', ['pct','abs','change','summary'][i]===id)
+    );
+  };
+})();
+</script>
