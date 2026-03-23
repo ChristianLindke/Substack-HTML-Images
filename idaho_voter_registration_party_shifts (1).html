@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Idaho Party Registration 2012 to 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f9f9f8;
+      color: #1a1a18;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { background: #1a1a18; color: #e8e6e0; }
+      .card { background: #242420; border-color: rgba(255,255,255,0.1); }
+      .metric-card { background: #2e2e2a; }
+      .tab-btn { border-color: rgba(255,255,255,0.2); color: #9c9a92; }
+      .tab-btn.active { background: #2e2e2a; color: #e8e6e0; border-color: rgba(255,255,255,0.35); }
+      .tab-btn:hover:not(.active) { background: #2e2e2a; }
+      .metric-label { color: #9c9a92; }
+      .metric-sub { color: #6b6966; }
+      .note { color: #6b6966; }
+      .source-line { border-color: rgba(255,255,255,0.1); color: #6b6966; }
+      th { color: #9c9a92; }
+      td { color: #e8e6e0; }
+      tr { border-color: rgba(255,255,255,0.08); }
+      tr:nth-child(even) { background: #2e2e2a; }
+      .legend-text { color: #9c9a92; }
+    }
+    .wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #fff;
+      border: 0.5px solid rgba(0,0,0,0.12);
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 0.5px solid rgba(0,0,0,0.25);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: #5f5e5a;
+      cursor: pointer;
+      transition: all .15s;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      background: #f1efe8;
+      color: #1a1a18;
+      border-color: rgba(0,0,0,0.4);
+      font-weight: 500;
+    }
+    .tab-btn:hover:not(.active) { background: #f1efe8; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+    }
+    .legend-text { color: #5f5e5a; }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .chart-wrap { position: relative; width: 100%; height: 340px; }
+    .note {
+      font-size: 12px;
+      color: #888780;
+      margin-top: 10px;
+    }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .metric-card {
+      background: #f1efe8;
+      border-radius: 8px;
+      padding: 12px 16px;
+    }
+    .metric-label { font-size: 12px; color: #5f5e5a; margin-bottom: 4px; }
+    .metric-val { font-size: 20px; font-weight: 500; }
+    .metric-sub { font-size: 11px; color: #888780; margin-top: 4px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left;
+      padding: 8px 10px;
+      color: #5f5e5a;
+      font-weight: 500;
+      border-bottom: 0.5px solid rgba(0,0,0,0.15);
+    }
+    th:not(:first-child) { text-align: right; }
+    td { padding: 8px 10px; border-bottom: 0.5px solid rgba(0,0,0,0.07); }
+    td:not(:first-child) { text-align: right; }
+    tr:nth-child(even) { background: #f9f9f8; }
+    .source-line {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 0.5px solid rgba(0,0,0,0.1);
+      font-size: 11px;
+      color: #888780;
+    }
+    .source-line a { color: #185FA5; text-decoration: none; }
+    .source-line a:hover { text-decoration: underline; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+      <h1>Idaho Party Registration 2012 to 2026</h1>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('pct')">Share of electorate</button>
+        <button class="tab-btn" onclick="showTab('abs')">Raw registrations</button>
+        <button class="tab-btn" onclick="showTab('change')">Change per period</button>
+        <button class="tab-btn" onclick="showTab('summary')">Summary stats</button>
+      </div>
+
+      <!-- Share of electorate -->
+      <div id="tab-pct">
+        <div class="legend">
+          <div class="legend-item"><span class="legend-dot" style="background:#E24B4A"></span><span class="legend-text">Republican</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#378ADD"></span><span class="legend-text">Democratic</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#888780"></span><span class="legend-text">Unaffiliated</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#EF9F27"></span><span class="legend-text">Libertarian</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#7F77DD"></span><span class="legend-text">Constitution</span></div>
+        </div>
+        <div class="chart-wrap"><canvas id="pctChart"></canvas></div>
+        <p class="note">Stacked area shows proportional share. Republicans grew from 26% to 61% while unaffiliated voters dropped from 69% to 25%.</p>
+      </div>
+
+      <!-- Raw registrations -->
+      <div id="tab-abs" class="hidden">
+        <div class="legend">
+          <div class="legend-item"><span class="legend-dot" style="background:#E24B4A"></span><span class="legend-text">Republican</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#378ADD"></span><span class="legend-text">Democratic</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#888780"></span><span class="legend-text">Unaffiliated</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#EF9F27"></span><span class="legend-text">Libertarian</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#7F77DD"></span><span class="legend-text">Constitution</span></div>
+        </div>
+        <div class="chart-wrap"><canvas id="absChart"></canvas></div>
+        <p class="note">Total registrations peaked near 1.07M in 2024. Republican registrations more than tripled over the period.</p>
+      </div>
+
+      <!-- Change per period -->
+      <div id="tab-change" class="hidden">
+        <div class="legend">
+          <div class="legend-item"><span class="legend-dot" style="background:#E24B4A"></span><span class="legend-text">Republican</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#378ADD"></span><span class="legend-text">Democratic</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#888780"></span><span class="legend-text">Unaffiliated</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#EF9F27"></span><span class="legend-text">Libertarian</span></div>
+        </div>
+        <div class="chart-wrap"><canvas id="changeChart"></canvas></div>
+        <p class="note">Net change between measurement years. The 2016 cycle saw enormous Republican growth (+152K) alongside unaffiliated collapse (−114K).</p>
+      </div>
+
+      <!-- Summary stats -->
+      <div id="tab-summary" class="hidden">
+        <div class="metric-grid">
+          <div class="metric-card">
+            <p class="metric-label">Republican gain</p>
+            <p class="metric-val" style="color:#A32D2D">+426K</p>
+            <p class="metric-sub">2012 → 2026</p>
+          </div>
+          <div class="metric-card">
+            <p class="metric-label">Unaffiliated loss</p>
+            <p class="metric-val" style="color:#5F5E5A">−290K</p>
+            <p class="metric-sub">2012 → 2026</p>
+          </div>
+          <div class="metric-card">
+            <p class="metric-label">Democratic gain</p>
+            <p class="metric-val" style="color:#185FA5">+82K</p>
+            <p class="metric-sub">peaked 2020, now declining</p>
+          </div>
+          <div class="metric-card">
+            <p class="metric-label">GOP share 2026</p>
+            <p class="metric-val" style="color:#A32D2D">61.5%</p>
+            <p class="metric-sub">up from 25.5% in 2012</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Party</th>
+                <th>2012</th><th>2016</th><th>2020</th><th>2024</th><th>2026</th>
+                <th>Total Δ</th>
+              </tr>
+            </thead>
+            <tbody id="summary-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="source-line">
+        Source: <a href="https://sos.idaho.gov/elections-division/voter-registration-totals/" target="_blank" rel="noopener">Idaho Secretary of State — Voter Registration Totals</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script>
+    const years = ['2012','2014','2016','2018','2020','2022','2024','2026'];
+    const data = {
+      republican:   [202023,240694,392530,433305,532049,580188,632320,628375],
+      democratic:   [38606, 56670, 86793,103501,141842,130637,136278,120358],
+      unaffiliated: [548547,440042,326340,299092,322983,279957,284608,258285],
+      libertarian:  [1493,  3398,  5229,  7425, 10450, 11356, 12055, 10299],
+      constitution: [643,   1687,  2626,  3110,  3667,  4042,  4450,  5122],
+    };
+    const totals = years.map((_,i) => Object.values(data).reduce((s,arr) => s+arr[i], 0));
+    const pct = {};
+    for (const [k,arr] of Object.entries(data)) {
+      pct[k] = arr.map((v,i) => +(v/totals[i]*100).toFixed(2));
+    }
+
+    const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+    const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.07)';
+    const tickColor = isDark ? '#888' : '#888';
+
+    const palette = {
+      republican:   { border:'#E24B4A', bg:'rgba(226,75,74,0.18)' },
+      democratic:   { border:'#378ADD', bg:'rgba(55,138,221,0.18)' },
+      unaffiliated: { border:'#888780', bg:'rgba(136,135,128,0.18)' },
+      libertarian:  { border:'#EF9F27', bg:'rgba(239,159,39,0.18)' },
+      constitution: { border:'#7F77DD', bg:'rgba(127,119,221,0.18)' },
+    };
+
+    const baseOpts = {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: {
+        callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + ctx.parsed.y.toLocaleString() }
+      }},
+      scales: {
+        x: { grid: { color: gridColor }, ticks: { color: tickColor } },
+        y: { grid: { color: gridColor }, ticks: { color: tickColor } }
+      }
+    };
+
+    function mkDatasets(dataObj, extraProps={}) {
+      return Object.entries(dataObj).map(([k,arr]) => ({
+        label: k.charAt(0).toUpperCase()+k.slice(1),
+        data: arr,
+        borderColor: palette[k].border,
+        backgroundColor: palette[k].bg,
+        borderWidth: 2,
+        pointRadius: 4,
+        tension: 0.35,
+        fill: false,
+        ...extraProps
+      }));
+    }
+
+    new Chart(document.getElementById('pctChart'), {
+      type: 'line',
+      data: { labels: years, datasets: mkDatasets(pct, { fill: true }) },
+      options: { ...baseOpts, plugins: { ...baseOpts.plugins, tooltip: {
+        callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(1) + '%' }
+      }},
+      scales: { ...baseOpts.scales, y: { ...baseOpts.scales.y, stacked: true,
+        ticks: { color: tickColor, callback: v => v+'%' }
+      }}}
+    });
+
+    new Chart(document.getElementById('absChart'), {
+      type: 'line',
+      data: { labels: years, datasets: mkDatasets(data) },
+      options: { ...baseOpts, scales: { ...baseOpts.scales, y: { ...baseOpts.scales.y,
+        ticks: { color: tickColor, callback: v => (v>=1000 ? (v/1000).toFixed(0)+'K' : v) }
+      }}}
+    });
+
+    const changeYears = ['→2014','→2016','→2018','→2020','→2022','→2024','→2026'];
+    function changes(arr) { return arr.slice(1).map((v,i) => v - arr[i]); }
+    const changeData = {
+      republican:   changes(data.republican),
+      democratic:   changes(data.democratic),
+      unaffiliated: changes(data.unaffiliated),
+      libertarian:  changes(data.libertarian),
+    };
+    new Chart(document.getElementById('changeChart'), {
+      type: 'bar',
+      data: { labels: changeYears, datasets: Object.entries(changeData).map(([k,arr]) => ({
+        label: k.charAt(0).toUpperCase()+k.slice(1),
+        data: arr, backgroundColor: palette[k].border+'cc', borderWidth: 0,
+      }))},
+      options: { ...baseOpts, scales: { ...baseOpts.scales,
+        x: { ...baseOpts.scales.x, stacked: true },
+        y: { ...baseOpts.scales.y, stacked: true,
+          ticks: { color: tickColor, callback: v => (Math.abs(v)>=1000 ? (v/1000).toFixed(0)+'K' : v) }
+        }
+      }, plugins: { ...baseOpts.plugins, tooltip: { callbacks: {
+        label: ctx => ' ' + ctx.dataset.label + ': ' + (ctx.parsed.y >= 0 ? '+' : '') + ctx.parsed.y.toLocaleString()
+      }}}}
+    });
+
+    const tableRows = [
+      { name:'Republican', color:'#A32D2D', vals:[202023,392530,532049,632320,628375], delta:+426352 },
+      { name:'Democratic', color:'#185FA5', vals:[38606,86793,141842,136278,120358], delta:+81752 },
+      { name:'Unaffiliated', color:'#5F5E5A', vals:[548547,326340,322983,284608,258285], delta:-290262 },
+      { name:'Libertarian', color:'#854F0B', vals:[1493,5229,10450,12055,10299], delta:+8806 },
+      { name:'Constitution', color:'#534AB7', vals:[643,2626,3667,4450,5122], delta:+4479 },
+    ];
+    const tb = document.getElementById('summary-table');
+    tableRows.forEach((r,ri) => {
+      const tr = document.createElement('tr');
+      const fmt = n => n.toLocaleString();
+      const dStr = (r.delta > 0 ? '+' : '') + fmt(r.delta);
+      const dColor = r.delta > 0 ? '#639922' : '#A32D2D';
+      tr.innerHTML = `
+        <td style="font-weight:500;color:${r.color}">${r.name}</td>
+        ${r.vals.map(v=>`<td>${fmt(v)}</td>`).join('')}
+        <td style="font-weight:500;color:${dColor}">${dStr}</td>`;
+      tb.appendChild(tr);
+    });
+
+    function showTab(id) {
+      ['pct','abs','change','summary'].forEach(t => {
+        document.getElementById('tab-'+t).classList.toggle('hidden', t!==id);
+      });
+      document.querySelectorAll('.tab-btn').forEach((b,i) => {
+        b.classList.toggle('active', ['pct','abs','change','summary'][i]===id);
+      });
+    }
+  </script>
+</body>
+</html>
